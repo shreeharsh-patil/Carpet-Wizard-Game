@@ -85,31 +85,31 @@ The sequence blueprint below illustrates the sub-step execution loop executed 90
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Loop as 90 Hz Fixed Engine
+    participant Engine as 90 Hz Fixed Engine
     participant Aero as Aerodynamic Integrator
     participant Swept as Collision Subsystem
     participant Combat as Weapon and Boss Controller
     participant Ghost as Race Ghost Ledger
     participant GPU as WebGL 2 Renderer
 
-    Loop->>Aero: Integrate Flight Controls (Input, Ground Effect, Boost, Drag)
-    Aero->>Aero: Compute Ground Skim (<3.5 m: +Speed / +Skyfire Regeneration)
-    Aero->>Swept: Project Swept Ray & Bounding Prism
+    Engine->>Aero: Integrate Flight Controls (Input, Ground Effect, Boost, Drag)
+    Aero->>Aero: Compute Ground Skim (Under 3.5 m: +Speed / +Skyfire Regeneration)
+    Aero->>Swept: Project Swept Ray and Bounding Prism
     
     alt Obstacle or Wall Collision
         Swept->>Swept: Calculate Sliding Vector Tangent to Triangle Mesh
-        Swept-->>Aero: Correct Velocity & Apply Momentum Penalty
+        Swept-->>Aero: Correct Velocity and Apply Momentum Penalty
     else Open Corridor / Valid Safe Lane
         Swept-->>Aero: Confirm Unblocked Movement
     end
 
-    Loop->>Combat: Advance Projectile Coordinates & Homing Rays
+    Engine->>Combat: Advance Projectile Coordinates and Homing Rays
     Combat->>Combat: Check Spell Ingest (Fireball AOE, Chain Lightning, Wind Wave)
-    Combat-->>Loop: Dispatch Particle Bursts & Score Multiplier Changes
-    Loop->>Ghost: Log Transform Vector [Timestamp, x, y, z, pitch, yaw, roll]
+    Combat-->>Engine: Dispatch Particle Bursts and Score Multiplier Changes
+    Engine->>Ghost: Log Transform Vector [Timestamp, x, y, z, pitch, yaw, roll]
     
-    Note over Loop,GPU: End of Physics Tick -> Render Pass
-    Loop->>GPU: Interpolate Render State & Draw Quantized Cel-Bands + Ink Contours
+    Note over Engine,GPU: End of Physics Tick -> Render Pass
+    Engine->>GPU: Interpolate Render State and Draw Quantized Cel-Bands + Ink Contours
 ```
 
 ---

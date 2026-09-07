@@ -27,6 +27,7 @@ Thumbs.db
 *.swo
 
 # Raw working material
-slumbr/
-sounds/
-.tools/
+/slumbr/
+/sounds/
+/.tools/
+!public/audio/slumbr/

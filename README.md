@@ -1,12 +1,13 @@
-﻿<div align="center">
+<div align="center">
 
 # 🪄 Magic Carpet Wizard — Skies of the Mirage
 
 ### Endless 3D Curved-World Arcade Flight Simulator, 90 Hz Fixed-Step Aerodynamic Engine & Screen-Space Cel-Shaded VFX Pipeline
 
-**Magic Carpet Wizard: Skies of the Mirage** is a high-speed 3D flight combat arcade game set across a procedural curved world ($R = 680\text{ m}$). Built with Three.js, WebGL 2, and Vite without external asset dependencies, the engine renders procedurally synthesized low-poly architectures, swept-volume collision meshes, responsive flight dynamics (reaching $102\text{ m/s}$ in Skyfire boost), physics-driven spellcasting, and hot-seat asynchronous ghost racing.
+**Magic Carpet Wizard: Skies of the Mirage** is a high-speed 3D flight combat arcade game set across a procedural curved world ($R = 680\text{ m}$). Engineered and crafted using **ChatGPT 6 Astra**, the engine renders procedurally synthesized low-poly architectures, swept-volume collision meshes, responsive flight dynamics (reaching $102\text{ m/s}$ in Skyfire boost), physics-driven spellcasting, and hot-seat asynchronous ghost racing with Three.js, WebGL 2, and Vite without external asset dependencies.
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Engineered_With-ChatGPT_6_Astra-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="ChatGPT 6 Astra" />
   <img src="https://img.shields.io/badge/Three.js-r170+-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
   <img src="https://img.shields.io/badge/WebGL_2.0-Custom_Toon_Pipeline-990000?style=for-the-badge&logo=webgl&logoColor=white" alt="WebGL 2" />
   <img src="https://img.shields.io/badge/Vite-6.x-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
@@ -252,10 +253,10 @@ Carpet-Wizard-Game/
 
 ---
 
-## 👤 Project Author & Acknowledgments
+## 👤 Project Author & AI Engineering
 
 - **Developed and Maintained by**: **Shreeharsh Patil**
-- **AI Engineering & Acceleration**: Crafted and generated using **ChatGPT 6 Astra**
-- **Repository**: [https://github.com/shreeharsh-patil/Carpet-Wizard-Game.git](https://github.com/shreeharsh-patil/Carpet-Wizard-Game.git)
-- **Email Contact**: [shreeharsh.dev@gamil.com](mailto:shreeharsh.dev@gamil.com) · [shreeharsh.dev@gmail.com](mailto:shreeharsh.dev@gmail.com)
-- **GitHub Profile**: [shreeharsh-patil](https://github.com/shreeharsh-patil)
+- **AI Engineering & Generation Engine**: Built & Crafted with **ChatGPT 6 Astra**
+- **Repository**: [https://github.com/shreeharsh-patil/Carpet-Wizard-Game](https://github.com/shreeharsh-patil/Carpet-Wizard-Game)
+- **Email**: [shreeharsh.dev@gmail.com](mailto:shreeharsh.dev@gmail.com)
+- **GitHub Profile**: [@shreeharsh-patil](https://github.com/shreeharsh-patil)

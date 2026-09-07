@@ -1,0 +1,277 @@
+﻿/* RIVAL GHOST TRIALS & TIME ATTACK */
+
+/* START MENU ENTRY BUTTON */
+.race-entry {
+  display: block;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: rgba(14, 22, 34, 0.6);
+  backdrop-filter: blur(10px);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  min-width: 240px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.race-entry span {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.race-entry:hover {
+  background: rgba(22, 35, 54, 0.85);
+  border-color: var(--gold);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+/* RACE SETUP & RESULTS MODAL */
+.race-card {
+  text-align: center;
+  width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.race-card h2 {
+  margin: 12px 0 14px;
+  font-size: 40px;
+}
+
+.race-levels {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.race-levels button {
+  flex: 1;
+  border: 1px solid var(--glass-border);
+  background: rgba(14, 22, 34, 0.55);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream-dim);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.race-levels button[aria-pressed=true] {
+  background: linear-gradient(135deg, #fce1a5 0%, #e2ad53 100%);
+  color: #0c141d;
+  border-color: rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(226, 173, 83, 0.3);
+}
+
+.race-card #race-description {
+  min-height: 20px;
+  margin: 6px 0;
+  font-size: 12px;
+  color: var(--cream-dim);
+}
+
+.race-card #race-course {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(251, 245, 230, 0.45);
+  font-weight: 600;
+}
+
+.race-scores {
+  display: flex;
+  justify-content: space-around;
+  margin: 18px 0;
+  padding: 14px 0;
+  border-block: 1px solid rgba(244, 200, 124, 0.12);
+}
+
+.race-scores div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.race-scores span {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.race-scores strong {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.race-scores div:first-child {
+  color: #67e8f9;
+}
+
+.race-scores div:last-child {
+  color: #f472b6;
+}
+
+.race-card .race-instructions {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--cream-dim);
+}
+
+.race-card .primary-button {
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.race-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.race-actions .text-button {
+  margin-top: 12px;
+}
+
+.race-result-time {
+  display: block;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin: 6px 0;
+}
+
+.race-result-scores {
+  padding: 16px 10px;
+  border-block: 1px solid rgba(244, 200, 124, 0.12);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #67e8f9;
+}
+
+/* IN-FLIGHT RACE HUD */
+#race-hud {
+  position: fixed;
+  left: 36px;
+  top: 96px;
+  background: rgba(12, 19, 30, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+#race-rider {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+#race-timer {
+  font-size: 38px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--cream);
+}
+
+#race-target {
+  font-size: 11px;
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+#race-ghost-label {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--cream-dim);
+}
+
+#race-split {
+  border-top: 1px solid rgba(110, 231, 183, 0.25);
+  padding-top: 8px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #6ee7b7;
+  max-width: 260px;
+}
+
+#race-split.behind {
+  color: #fca5a5;
+}
+
+#race-countdown {
+  position: fixed;
+  top: 36%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 110px;
+  font-weight: 800;
+  color: var(--cream);
+  -webkit-text-stroke: 2px rgba(12, 19, 30, 0.8);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 40px var(--gold);
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* RACING OVERRIDES */
+body.racing .run-stats,
+body.racing .chain,
+body.racing .route-progress,
+body.racing #spell-tray,
+body.racing #combat-buffs,
+body.racing #boss-hud {
+  display: none !important;
+}
+
+body.racing #active-spell {
+  display: block !important;
+  bottom: 58px;
+  font-size: 11px;
+}
+
+body.racing #roll-ready {
+  bottom: 36px;
+}
+
+@media (max-height: 800px) {
+  .race-card { padding: 22px 30px; }
+  .race-card h2 { font-size: 34px; }
+  .race-scores { margin: 12px 0; padding: 10px 0; }
+}
+
+@media (max-width: 800px) {
+  #race-hud { left: 20px; top: 120px; padding: 12px 16px; }
+  #race-timer { font-size: 30px; }
+  .race-card { padding: 20px; }
+  .race-result-time { font-size: 40px; }
+  body.racing #active-spell { bottom: 85px; font-size: 10px; }
+  body.racing #roll-ready { bottom: 65px; }
+}

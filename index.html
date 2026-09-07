@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172b37" />
+    <meta name="description" content="Glide across an infinite curved world of spires and dunes on an enchanted carpet. Skim rooftops, channel arcane sorcery, and chase the limitless horizon." />
+    <title>Magic Carpet Wizard · Skies of the Mirage</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b3140'/%3E%3Cpath d='M10 39 27 17 54 25 37 48Z' fill='%23d98f65' stroke='%23f5d38b' stroke-width='3'/%3E%3Cpath d='m24 35 8-9 10 5-7 8Z' fill='%2349aaa5'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="world" tabindex="0" aria-label="3D magic carpet flying game"></canvas>
+    <div id="boss-veil" aria-hidden="true"></div>
+    <div id="time-veil" aria-hidden="true"></div>
+    <div id="threat-radar" hidden aria-hidden="true"></div>
+    <div id="vignette"></div>
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Magic Carpet Wizard home"><span class="brand-seal">✦</span><span>CARPET WIZARD<br><strong>CHRONICLES</strong></span></a>
+      <div class="journey"><span id="weather">✦ GOLDEN HOUR · CLEAR SKIES</span><div><i></i><span id="zone-name">The Amber City</span><i></i></div></div>
+      <div class="top-actions"><button id="sound" class="icon-button" aria-label="Turn ambience and effects on" title="Ambience and effects (M)">≋<span class="sound-slash"></span></button><button id="pause" class="icon-button" aria-label="Pause game" title="Pause (Esc)" hidden>Ⅱ</button><button id="help-button" class="icon-button" aria-label="Flight guide" title="Flight guide">?</button></div>
+    </header>
+    <main>
+      <section id="start-screen" class="start-screen">
+        <div class="eyebrow"><span></span> SKIES OF THE MIRAGE <span></span></div>
+        <h1>Magic Carpet<br><em>Chronicles</em></h1>
+        <p class="intro">Whispering winds. Ancient arcana.<br>An infinite curved realm beneath your weave.</p>
+        <button id="start" class="primary-button"><span>Ascend</span><span>↗</span></button>
+        <button id="race-button" class="race-entry">Rival Ghost Trials <span>2 PLAYERS · PHANTOM DUEL ↗</span></button>
+        <p class="start-hint">PRESS ENTER TO SOAR <span>·</span> HEADPHONES RECOMMENDED</p>
+        <div class="best-line"><span>LONGEST PILGRIMAGE</span><strong id="menu-best">—</strong></div>
+      </section>
+      <section id="hud" hidden aria-label="Flight dashboard">
+        <div id="race-hud" hidden><span id="race-rider"></span><strong id="race-timer">0:00.000</strong><span id="race-target"></span><small id="race-ghost-label"></small><span id="race-split" role="status" aria-live="polite"></span></div>
+        <div id="boss-hud" hidden><strong id="boss-name"></strong><div id="boss-health-track" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="boss-health"></i></div><span id="boss-phase"></span></div>
+        <div class="route-progress"><div><i id="zone-progress"></i></div><span id="next-zone">1,280 m to The Gilded Gardens</span></div>
+        <div class="run-stats"><span class="tiny-label" id="journey-stage">GENTLE SKIES</span><div><strong id="distance">0</strong><span>m</span></div><p><span id="score">0</span> <span class="tiny-label">ESSENCE</span></p><div id="hearts" aria-label="3 health">♥ ♥ ♥</div></div>
+        <div class="chain"><span id="combo-label">FLOW STATE</span><strong id="combo">×1</strong><div class="chain-track"><i id="combo-bar"></i></div></div>
+        <div class="flight-meter"><div class="meter-heading"><span>✦ AETHER FLAME</span><span id="power-value">25%</span></div><div class="power-track"><i id="power-bar"></i></div><p id="power-hint">Skim low to gather power</p></div>
+        <div class="focus-meter"><header><span>⌛ TEMPORAL DRIFT</span><span id="focus-value">5.2s</span></header><div class="focus-track" id="focus-meter" role="progressbar" aria-label="Slow motion reserve" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><i id="focus-bar"></i></div><span id="focus-state">RIGHT CLICK · WARP TIME</span></div>
+        <div class="speed"><strong id="speed-value">0</strong><span>KM/H</span><div id="altitude">2.0 m above ground</div><em id="flight-mode">RIDGE GLIDER</em></div>
+        <div class="spell-tray" id="spell-tray"></div>
+        <div id="active-spell">FIREBALL · LV 1 · 1 / 2 / 3 OR Q</div>
+        <div id="combat-buffs"></div>
+        <div id="roll-ready">SPACE · ROLL READY</div>
+        <div class="bottom-hints"><span><kbd>W</kbd><kbd>S</kbd> altitude</span><span><kbd>A</kbd><kbd>D</kbd> steer</span><span><kbd>SPACE</kbd> roll</span><span><kbd>SHIFT</kbd> aether</span><span><kbd>CLICK</kbd> cast</span><span><kbd>1–3</kbd> spells</span></div>
+      </section>
+      <div id="zone-banner" class="zone-banner"><span>BEYOND THE HORIZON</span><strong></strong><em></em></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="crosshair" hidden><i></i><b></b></div>
+      <div id="damage-flash"></div>
+      <div id="race-countdown" hidden aria-live="polite"></div>
+      <section id="race-setup" class="modal-backdrop" hidden>
+        <div class="modal race-card"><span class="eyebrow">TWIN WEAVES · TIMELESS RIVALS</span><h2>Outrun the <em>phantom.</em></h2>
+          <p>Take turns across the identical celestial course. Race against your companion’s recorded phantom trail, then exchange the controls.</p>
+          <div class="race-levels" role="group" aria-label="Course difficulty"><button id="race-easy" aria-pressed="true">Easy</button><button id="race-medium" aria-pressed="false">Medium</button><button id="race-hard" aria-pressed="false">Hard</button></div>
+          <p id="race-description"></p><small id="race-course"></small>
+          <div class="race-scores"><div><span>PLAYER 1 · CYAN</span><strong id="race-p1">—</strong></div><div><span>PLAYER 2 · ROSE</span><strong id="race-p2">—</strong></div></div>
+          <p class="race-instructions">W / S pitch & glide · A / D steer · SHIFT surge · SPACE roll<br>Aim & hold CLICK to shatter obstacles · 1 / 2 / 3 channel spells. Phantoms pass through you unharmed. Right-click bends time without altering the master clock.<br>Press R to retry your turn on the active track while preserving best splits.<br>Thread every celestial gate for +12 aether flame and rival time splits. Crashes return you to the last waypoint; the clock keeps running. 3-minute challenge cap.</p>
+          <button id="race-start" class="primary-button">Player 1 · Ready to fly ↗</button>
+          <div class="race-actions"><button id="race-swap" class="text-button">Switch lead flyer</button><button id="race-new" class="text-button">Generate fresh course · reset splits</button><button id="race-back" class="text-button">Return</button></div>
+        </div>
+      </section>
+      <section id="race-results" class="modal-backdrop" hidden>
+        <div class="modal race-card"><span class="eyebrow">EXCHANGE CONTROLS · CLAIM GLORY</span><h2 id="race-result-title"></h2><strong id="race-result-time" class="race-result-time"></strong><p id="race-result-copy"></p><div id="race-result-scores" class="race-result-scores"></div><p id="race-result-leader"></p>
+          <button id="race-next" class="primary-button"></button><button id="race-retry" class="text-button"></button>
+          <div class="race-actions"><button id="race-change" class="text-button">Course settings</button><button id="race-home" class="text-button">Return to free flight</button></div>
+        </div>
+      </section>
+      <section id="end-screen" class="modal-backdrop" hidden>
+        <div class="modal end-card"><span class="eyebrow">EVERY CRASH FORGES A LEGEND</span><h2>The winds<br><em>falter.</em></h2><p id="end-copy">The sands preserve the memory of your flight.</p><div class="end-stats"><div><strong id="end-distance">0</strong><span>METERS GLIDED</span></div><div><strong id="end-score">0</strong><span>ESSENCE AMASSED</span></div><div><strong id="end-combo">1×</strong><span>PEAK FLOW</span></div></div><p id="end-best"></p><button id="restart" class="primary-button"><span>Take wing once more</span><span>↗</span></button><button id="back-menu" class="text-button">Return to sanctuary</button></div>
+      </section>
+      <section id="pause-screen" class="modal-backdrop" hidden><div class="modal pause-card"><span class="eyebrow">SUSPENDED IN THE ETHER</span><h2>Catch the<br><em>updraft.</em></h2><button id="resume" class="primary-button"><span>Resume flight</span><span>↗</span></button><button id="pause-restart" class="text-button">Begin a new voyage</button><button id="pause-menu" class="text-button">Return to menu / race setup</button></div></section>
+      <section id="help-screen" class="modal-backdrop" hidden><div class="modal guide"><button id="close-help" class="close-button" aria-label="Close guide">×</button><span class="eyebrow">THE ENCHANTED AVIATOR’S COMPENDIUM</span><h2>Secrets of the <em>craft.</em></h2><div class="guide-grid"><div><h3>01 / Skim the terrain</h3><p><kbd>W</kbd> dive, <kbd>S</kbd> pitch up. <kbd>A</kbd> <kbd>D</kbd> bank and steer. Low flight amplifies velocity and gathers aether flame. Hold <kbd>SHIFT</kbd> for celestial surge. Skim glowing cliff faces at 6–46 m altitude for immense surge rewards. Dodge structures.</p></div><div><h3>02 / Weave elemental hexes</h3><p>Aim with the cursor and hold click to invoke spells. <kbd>1</kbd> Fireball, <kbd>2</kbd> Lightning, <kbd>3</kbd> Wind blast; <kbd>Q</kbd> cycles. Wind deflects incoming missiles and fans burning enemies. Click an incoming missile at the brink of impact to parry it back. Frost sets up fire shatters.</p></div><div><h3>03 / Master the flow</h3><p><kbd>SPACE</kbd> initiates an evasive barrel roll above 4m. Close shaves, golden halos and vanquished spirits build flow and refill the Temporal Hourglass. Right click toggles slow motion. Archer sightings briefly trigger ambush sense. Touch gold wisps to sustain your streak.</p></div><div><h3>04 / Radiate power</h3><p>Banish creatures for arcane essences. Upgrade crystals permanently bolster spells; Rapid Fire, Fury, Focus and Overdrive grant timed surges. Colossal sky titans roam ahead: attack, skim past or surge away. Pink hearts heal; blue Ward hearts shield you.</p></div></div><p class="guide-footer">Esc / P to pause · R to restart · M for sound · Arrow keys supported<br>Crafted for desktop mouse & keyboard. 3 Life Crystals. Infinite horizons.</p><button id="guide-fly" class="primary-button"><span>Understood. Take wing.</span><span>↗</span></button></div></section>
+    </main>
+    <details id="audio-controls" class="audio-controls">
+      <summary>≋ Audio mix</summary>
+      <label for="ambience-volume">Ambience <output id="ambience-level">85%</output></label>
+      <input id="ambience-volume" type="range" min="0" max="100" value="85" />
+      <label for="effects-volume">Sound effects <output id="effects-level">80%</output></label>
+      <input id="effects-volume" type="range" min="0" max="100" value="80" />
+      <p id="audio-status" role="status">Sound starts when you take flight · M to preview</p>
+    </details>
+    <footer id="menu-footer"><span><i></i> AN INFINITE CELESTIAL ODYSSEY</span><span>SKIM LOW. RIDE THE ETHER. <b>✧</b></span></footer>
+    <div id="loading"><span class="loading-star">✦</span><p>Enchanting the weave…</p></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

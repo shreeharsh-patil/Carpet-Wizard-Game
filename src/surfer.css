@@ -1,0 +1,140 @@
+﻿/* TEMPORAL DRIFT & TIME BENDING INSTRUMENTATION */
+#time-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  box-shadow: inset 0 0 130px 30px rgba(39, 200, 223, 0.45);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(56, 114, 172, 0.18));
+}
+
+.bending-time #time-veil {
+  opacity: 1;
+}
+
+.parry-flash #time-veil {
+  opacity: 1;
+  background: rgba(186, 255, 245, 0.18);
+  box-shadow: inset 0 0 100px rgba(248, 255, 230, 0.7);
+}
+
+/* TEMPORAL DRIFT GAUGE - ALIGNED WITH FLIGHT METER */
+.focus-meter {
+  position: fixed;
+  bottom: 104px;
+  left: 36px;
+  width: 220px;
+  color: #cffafe;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.focus-meter header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  color: var(--cream-dim);
+}
+
+#focus-value {
+  color: #a5f3fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-track {
+  height: 6px;
+  background: rgba(8, 14, 22, 0.75);
+  border: 1px solid rgba(165, 243, 252, 0.25);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#focus-bar {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #a5f3fc);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+  transition: width 0.1s linear;
+}
+
+#focus-state {
+  display: block;
+  margin-top: 5px;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: rgba(165, 243, 252, 0.6);
+  font-weight: 600;
+}
+
+.bending-time .focus-meter {
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.75));
+}
+
+/* THREAT RADAR & AMBUSH RETICLES */
+#threat-radar {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.threat-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fef08a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  padding-top: 46px;
+  white-space: nowrap;
+}
+
+.threat-marker::before {
+  content: '';
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #facc15;
+  outline: 2px solid rgba(15, 23, 42, 0.6);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.5), inset 0 0 10px rgba(250, 204, 21, 0.3);
+  border-radius: 50%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%) scale(var(--pulse, 1));
+}
+
+.threat-marker.firing {
+  color: #ffffff;
+}
+
+.threat-marker.firing::before {
+  border-color: #ff4747;
+  box-shadow: 0 0 20px rgba(255, 71, 71, 0.8), inset 0 0 14px rgba(255, 71, 71, 0.5);
+}
+
+@media (max-width: 800px) {
+  .focus-meter {
+    left: 20px;
+    bottom: 92px;
+    width: 170px;
+  }
+  .threat-marker {
+    font-size: 8px;
+    padding-top: 38px;
+  }
+  .threat-marker::before {
+    width: 36px;
+    height: 36px;
+  }
+}

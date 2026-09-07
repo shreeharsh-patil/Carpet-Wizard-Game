@@ -33,32 +33,33 @@ Real-time flight simulation across a spherical, curved world requires decoupling
 
 ```mermaid
 graph TD
-    subgraph Presentation & Shader Pipeline
+    subgraph Presentation["Presentation and Shader Pipeline"]
         A["🎨 Three.js WebGL 2 Compositor <br><i>(Screen-Space Ink Contours / Quantized Cel Bands)</i>"]
         B["✨ Particle Cloud Emitters <br><i>(384 Spark Pool / 100 Ambient Motes)</i>"]
-        C["🔊 Dynamic Ambience & FX Engine <br><i>(Web Audio API / Slumbr Multi-Layer Bus)</i>"]
+        C["🔊 Dynamic Ambience and FX Engine <br><i>(Web Audio API / Slumbr Multi-Layer Bus)</i>"]
     end
 
-    subgraph Simulation Kernel (90 Hz Fixed Step)
+    subgraph Kernel["Simulation Kernel (90 Hz Fixed Step)"]
         D["✈️ Flight Aerodynamics Core <br><i>(Ground Effect Skim / Skyfire Boost / Inertial Dampers)</i>"]
         E["💥 Swept Volume Collision Engine <br><i>(Sliding Boundary Plane Resolvers / Tunnel Meshes)</i>"]
-        F["⚔️ Combat & Projectile Integrator <br><i>(Fireball / Chain Lightning / Wind Shockwave)</i>"]
+        F["⚔️ Combat and Projectile Integrator <br><i>(Fireball / Chain Lightning / Wind Shockwave)</i>"]
     end
 
-    subgraph World Generation & Game State
+    subgraph WorldGen["World Generation and Game State"]
         G["🌍 Curved World Geometry Streamer <br><i>(R = 680 m Horizon / 7 Biome Chunks)</i>"]
         H["👻 Hot-Seat Ghost Telemetry Buffer <br><i>(Indexed Keyframe Stream / Split Times)</i>"]
-        I["👹 AI Boss & Stalker State Machine <br><i>(Pursuit, Warning Rings & Volley Controllers)</i>"]
+        I["👹 AI Boss and Stalker State Machine <br><i>(Pursuit, Warning Rings and Volley Controllers)</i>"]
     end
 
     A <-->|Interpolated Transform State| D
-    D <-->|Bounding Sweeps & Altitude Offset| E
-    D <-->|Orientation & Trigger Feeds| F
+    D <-->|Bounding Sweeps and Altitude Offset| E
+    D <-->|Orientation and Trigger Feeds| F
     G -->|Stream Procedural Chunks| E
-    F <-->|Hit Resolution & Health Signals| I
+    F <-->|Hit Resolution and Health Signals| I
     D <-->|Record / Replay Flight Vectors| H
-    F -->|Spawn Combat Lights & Sparks| B
-    D & I -->|Drive Filter Cutoffs & Stereo Gains| C
+    F -->|Spawn Combat Lights and Sparks| B
+    D -->|Drive Filter Cutoffs and Stereo Gains| C
+    I -->|Drive Filter Cutoffs and Stereo Gains| C
 
     style A fill:#000000,stroke:#333,stroke-width:2px,color:#fff
     style B fill:#F5A623,stroke:#c48010,stroke-width:2px,color:#fff
@@ -86,7 +87,7 @@ sequenceDiagram
     participant Loop as 90 Hz Fixed Engine
     participant Aero as Aerodynamic Integrator
     participant Swept as Collision Subsystem
-    participant Combat as Weapon & Boss Controller
+    participant Combat as Weapon and Boss Controller
     participant Ghost as Race Ghost Ledger
     participant GPU as WebGL 2 Renderer
 

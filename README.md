@@ -166,6 +166,9 @@ sequenceDiagram
 
 ---
 
+> [!NOTE]
+> Local development and static builds do not depend on GitHub Pages. In the last [Pages workflow](https://github.com/shreeharsh-patil/Carpet-Wizard-Game/actions/runs/34146387583), tests and build passed but the publish job could not find a configured Pages site. Use the local commands below; a live Pages deployment is not assumed.
+
 ## 🚀 Local Development & Build
 
 ### Prerequisites
